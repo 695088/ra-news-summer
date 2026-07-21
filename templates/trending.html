@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Trending — RA News{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <h1>Trending</h1>
+  <p class="lede">Names rising from the latest ranked clusters.</p>
+</section>
+
+<div class="trending-grid">
+  <section aria-labelledby="models-heading">
+    <h2 id="models-heading">Models</h2>
+    {% if models %}
+    <ol class="ranked">
+      {% for name in models %}
+      <li>{{ name }}</li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="muted">No model signals yet.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Topics</h2>
+    {% if topics %}
+    <ol class="ranked">
+      {% for name in topics %}
+      <li>{{ name }}</li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="muted">No topics yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

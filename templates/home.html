@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}RA News — Today{% endblock %}
+{% block content %}
+<section class="hero-brand" aria-label="Publication">
+  <p class="kicker">AI &amp; ML brief</p>
+  <h1 class="brand-display">RA News</h1>
+  <p class="lede">Short stories from primary sources. Typography first, noise last.</p>
+</section>
+
+<section class="tldr" aria-labelledby="tldr-heading">
+  <h2 id="tldr-heading">TL;DR</h2>
+  {% if tldr %}
+  <ol class="tldr-list">
+    {% for item in tldr %}
+    <li>
+      <a href="/article/{{ item.slug }}">{{ item.line }}</a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="muted">No TL;DR yet — run the pipeline or wait for seed.</p>
+  {% endif %}
+</section>
+
+<section class="feed" aria-labelledby="feed-heading">
+  <h2 id="feed-heading">Latest</h2>
+  {% for article in articles %}
+  <article class="story">
+    <h3><a href="/article/{{ article.slug }}">{{ article.headline }}</a></h3>
+    <p class="meta">
+      <time datetime="{{ article.published_at.isoformat() }}">{{ article.published_at.strftime('%b %d, %Y · %H:%M UTC') }}</time>
+      · score {{ '%.1f'|format(article.priority_score) }}
+    </p>
+    <p class="preview">{{ preview(article.body) }}</p>
+    {% if article.excerpts %}
+    <p class="excerpt-links">
+      Sources:
+      {% for ex in article.excerpts[:3] %}
+        {% if ex.source_url %}
+        <a href="{{ ex.source_url }}" rel="noopener noreferrer">@{{ ex.account_handle or 'source' }}</a>{% if not loop.last %},{% endif %}
+        {% else %}
+        <span>@{{ ex.account_handle or 'source' }}</span>{% if not loop.last %},{% endif %}
+        {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+  </article>
+  {% else %}
+  <p class="muted">No articles in the public window.</p>
+  {% endfor %}
+</section>
+{% endblock %}

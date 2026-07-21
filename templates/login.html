@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign in — RA News{% endblock %}
+{% block content %}
+<section class="login-panel">
+  <h1>Sign in</h1>
+  <p class="lede">
+    Stories from the last {{ public_window_days }} days are free.
+    Unlock the archive with Hugging Face.
+  </p>
+
+  {% if error %}
+  <p class="error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  {% if oauth_ready %}
+  <p>
+    <a class="btn" href="/auth/hf?next={{ next | urlencode }}">Sign in with Hugging Face</a>
+  </p>
+  {% else %}
+  <p class="muted">HF OAuth credentials are not set — use the dev stub session.</p>
+  <form method="post" action="/login/mock">
+    <input type="hidden" name="next" value="{{ next }}" />
+    <button class="btn" type="submit">Continue as demo reader</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

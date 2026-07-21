@@ -1,0 +1,22 @@
+[
+  {"handle": "sama", "tier": "primary", "domain_tags": ["openai", "labs"]},
+  {"handle": "karpathy", "tier": "primary", "domain_tags": ["research", "llm"]},
+  {"handle": "ylecun", "tier": "primary", "domain_tags": ["research", "meta"]},
+  {"handle": "andrewyng", "tier": "secondary", "domain_tags": ["education", "ml"]},
+  {"handle": "gdb", "tier": "primary", "domain_tags": ["openai", "labs"]},
+  {"handle": "AnthropicAI", "tier": "primary", "domain_tags": ["anthropic", "safety"]},
+  {"handle": "GoogleDeepMind", "tier": "primary", "domain_tags": ["google", "research"]},
+  {"handle": "MetaAI", "tier": "primary", "domain_tags": ["meta", "open-source"]},
+  {"handle": "huggingface", "tier": "primary", "domain_tags": ["hf", "open-source"]},
+  {"handle": "MistralAI", "tier": "primary", "domain_tags": ["mistral", "open-source"]},
+  {"handle": "ClementDelangue", "tier": "secondary", "domain_tags": ["hf", "product"]},
+  {"handle": "jeremyphoward", "tier": "secondary", "domain_tags": ["fastai", "education"]},
+  {"handle": "rasbt", "tier": "secondary", "domain_tags": ["research", "books"]},
+  {"handle": "swyx", "tier": "secondary", "domain_tags": ["devtools", "community"]},
+  {"handle": "DrJimFan", "tier": "secondary", "domain_tags": ["nvidia", "agents"]},
+  {"handle": "adc_john", "tier": "secondary", "domain_tags": ["product", "devtools"]},
+  {"handle": "stabilityai", "tier": "secondary", "domain_tags": ["image", "genai"]},
+  {"handle": "OpenAI", "tier": "primary", "domain_tags": ["openai", "product"]},
+  {"handle": "xai", "tier": "secondary", "domain_tags": ["xai", "llm"]},
+  {"handle": "cohere", "tier": "secondary", "domain_tags": ["cohere", "enterprise"]}
+]

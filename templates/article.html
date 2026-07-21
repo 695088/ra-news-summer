@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ article.headline }} — RA News{% endblock %}
+{% block content %}
+<article class="article-full">
+  <p class="kicker">Story</p>
+  <h1>{{ article.headline }}</h1>
+  <p class="meta">
+    <time datetime="{{ article.published_at.isoformat() }}">{{ article.published_at.strftime('%b %d, %Y · %H:%M UTC') }}</time>
+    · priority {{ '%.1f'|format(article.priority_score) }}
+  </p>
+  <p class="tldr-inline">{{ article.tldr_line }}</p>
+
+  {% if article.entities %}
+  <ul class="chips" aria-label="Topics">
+    {% for ent in article.entities %}
+    <li><span class="chip">{{ ent.type }} · {{ ent.name }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <div class="body">
+    {% for para in article.body.split('\n\n') %}
+    <p>{{ para }}</p>
+    {% endfor %}
+  </div>
+
+  {% if article.excerpts %}
+  <section class="excerpts" aria-labelledby="excerpts-heading">
+    <h2 id="excerpts-heading">Source excerpts</h2>
+    {% for ex in article.excerpts %}
+    <blockquote class="excerpt">
+      <p>{{ ex.text }}</p>
+      <footer>
+        {% if ex.account_handle %}@{{ ex.account_handle }}{% endif %}
+        {% if ex.source_url %}
+        · <a href="{{ ex.source_url }}" rel="noopener noreferrer">original</a>
+        {% endif %}
+        {% if ex.posted_at %}
+        · <time datetime="{{ ex.posted_at.isoformat() }}">{{ ex.posted_at.strftime('%b %d') }}</time>
+        {% endif %}
+      </footer>
+    </blockquote>
+    {% endfor %}
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Archive — RA News{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <h1>Archive</h1>
+  <p class="lede">Stories older than {{ public_window_days }} days.</p>
+</section>
+
+<section class="feed">
+  {% for article in articles %}
+  <article class="story">
+    <h3><a href="/article/{{ article.slug }}">{{ article.headline }}</a></h3>
+    <p class="meta">
+      <time datetime="{{ article.published_at.isoformat() }}">{{ article.published_at.strftime('%b %d, %Y') }}</time>
+    </p>
+    <p class="preview">{{ preview(article.body) }}</p>
+  </article>
+  {% else %}
+  <p class="muted">No archived stories yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}
